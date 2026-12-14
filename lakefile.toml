@@ -1,0 +1,20 @@
+name = "Marcus62"
+version = "0.1.0"
+packagesDir = "p"
+defaultTargets = ["Marcus62", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Marcus62"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

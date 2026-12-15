@@ -4,6 +4,20 @@
 
 The order-six case has six blocks along the diagonal, each of size two. The proof organizes the comparison into three matrix calculations. [Rational certificates](Marcus62/LDLtCertificates.lean) and the [factorization proof](Marcus62/LDLtCore.lean) handle positivity. The remaining step is to transport this conclusion to the original block permanent.
 
+<!-- mathematical-illustration -->
+## What disappears when twelve rows have to travel in pairs?
+
+Match each of twelve rows to a different column, multiply the twelve selected entries, then add up the products. This gives the **permanent**. Now group both rows and columns into pairs. Replacing each $2\times2$ block by its permanent and taking the permanent again keeps exactly the matchings that send each row pair to a single column pair. On a matrix of ones, that leaves just $46{,}080$ of $479{,}001{,}600$ matchings.
+
+For complex entries, the discarded products can cancel. Why should their sum be nonnegative? Petkov’s preprint argues that it is for every $12\times12$ Hermitian positive semidefinite matrix. The proof combines three ways of dividing the six pairs, $5+1$, $4+2$ and $3+3$. Lean checks rational factorizations for all three and assumes the representation-theoretic step connecting them to the permanent.
+
+![Two matchings of twelve rows to twelve columns. The left keeps all six pairs intact and the right splits the turquoise and coral pairs.](docs/intuition/motion.gif)
+
+The two routes represent the two classes of matchings, with exact counts that also give their contributions for the all-ones matrix.
+
+[Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## What the proof covers
 
 **The transport step in Lean is conditional.** The argument `bridge : SchurWeyl3ChannelHWBridge` occurs in `marcus_m6k2_all_rank` and both equality statements. It packages the representation-theoretic input. The rational certificates alone cannot supply that input. The code therefore formalizes a reduction and finite checks, even though the preprint presents a broader conclusion.
